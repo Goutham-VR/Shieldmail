@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<form action="" method="post">
+       
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+    <table border="1" align="center">
+        <tr>
+            <td>SL NO</td>
+            <td>name</td>
+            <td>email</td>
+            <td>address</td>
+            <td>place</td>
+            <td>district</td>
+        </tr>
+        {% for i in data %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.user_name}}</td>
+            <td>{{i.user_email}}</td>
+            <td>{{i.user_address}}</td>
+            <td>{{i.user_place.place_name}}</td>
+            <td>{{i.user_place.district.district_name}}</td>
+            </tr>
+        {% endfor %}
+    
+    
+</body>
+</html>

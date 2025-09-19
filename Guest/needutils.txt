@@ -1,0 +1,53 @@
+# 1. Brute-force Login / Unauthorized Access
+
+# Track login attempts per IP/user.
+
+# If more than N failed attempts in X minutes → trigger alert.
+# 
+if failed_attempts > 5:
+    send_alert_email("Multiple failed login attempts detected for user X")
+
+# 2. Suspicious Sender/Receiver
+
+# If email comes from an unknown domain or blacklisted sender → flag.
+
+if not email.endswith("@yourdomain.com"):
+    send_alert_email(f"Suspicious sender detected: {email}")
+
+# 3. Keyword / Payload Alerts
+
+# Scan subject/message for suspicious terms ("password", "bank", "urgent", "click here", "reset", "http://").
+
+suspicious_words = ["urgent", "password", "bank", "reset", "http://"]
+if any(word in message.lower() for word in suspicious_words):
+    send_alert_email("Phishing attempt detected in email content")
+
+# 4. Mail Flooding
+
+# If one user sends too many mails in short time → possible spam bot.
+
+count = tbl_mail.objects.filter(user_from=user, mail_time__gte=last_5_min).count()
+if count > 50:
+    send_alert_email(f"Possible spam attack by {user.user_email}")
+
+# 5. Attachment / Payload Size
+
+# Flag unusually large emails or suspicious file types (.exe, .bat, .scr).
+
+if attachment and attachment.name.endswith((".exe", ".bat", ".scr")):
+    send_alert_email("Suspicious attachment detected")
+
+# 6. Admin Alert Function
+
+# Create a helper:
+
+from django.core.mail import send_mail
+
+def send_alert_email(msg):
+    send_mail(
+        "🚨 Intrusion Alert Detected",
+        msg,
+        "alerts@yourapp.com",
+        ["admin@yourapp.com"],
+        fail_silently=False,
+    )

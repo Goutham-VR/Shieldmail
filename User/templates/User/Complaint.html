@@ -1,0 +1,292 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .complaint-form {
+            padding: 30px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            font-size: 24px;
+        }
+        
+        table.form-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        table.form-table tr {
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        table.form-table td {
+            padding: 15px;
+        }
+        
+        table.form-table td:first-child {
+            font-weight: 600;
+            width: 120px;
+            color: #2c3e50;
+        }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dce4e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus, textarea:focus {
+            border-color: #4b6cb7;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.2);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .btn-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .complaints-list {
+            padding: 30px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            font-size: 24px;
+        }
+        
+        table.complaints-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        table.complaints-table th, table.complaints-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        table.complaints-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        table.complaints-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        table.complaints-table tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-resolved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+        
+        .no-complaints {
+            text-align: center;
+            padding: 30px;
+            color: #6c757d;
+            font-style: italic;
+        }
+        
+
+        @media (max-width: 768px) {
+            table.form-table, table.form-table tbody, table.form-table tr, table.form-table td {
+                display: block;
+                width: 100%;
+            }
+            
+            table.form-table td:first-child {
+                width: 100%;
+                padding-bottom: 5px;
+            }
+            
+            table.complaints-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .container {
+                border-radius: 10px;
+            }
+        }
+        .containeree
+        {
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div class="containeree">
+
+        
+        <div class="complaint-form">
+            <h2 class="form-title">Submit a New Complaint</h2>
+            <form action="" method="post">
+                {% csrf_token %}
+                <table class="form-table">
+                    <tr>
+                        <td>Title</td>
+                        <td><input type="text" name="txt_title" id="txt_title" placeholder="Enter complaint title" required></td>
+                    </tr>
+                    <tr>
+                        <td>Content</td>
+                        <td><textarea name="txt_content" placeholder="Describe your complaint in detail" required></textarea></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <input type="submit" value="Submit Complaint" name="btn_submit" class="btn-submit">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        
+        <div class="complaint-form">
+            <h2 class="section-title">Your Previous Complaints</h2>
+            
+            {% if data %}
+            <table class="complaints-table">
+                <tr>
+                    <th>SL NO</th>
+                    <th>Title</th>
+                    <th>Content</th>
+                    <th>Reply</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                {% for i in data %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.complaint_title}}</td>
+                    <td>{{i.complaint_content}}</td>
+                    <td>
+                        {% if i.complaint_reply %}
+                            {{i.complaint_reply}}
+                        {% else %}
+                            <span class="status-badge status-pending">Waiting for response</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if i.complaint_reply %}
+                            <span class="status-badge status-resolved">Resolved</span>
+                        {% else %}
+                            <span class="status-badge status-pending">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'User:delcom' i.id %}" class="btn-delete">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <div class="no-complaints">
+                <i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 15px;"></i>
+                <h3>No complaints submitted yet</h3>
+                <p>Submit your first complaint using the form above</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Complaint Management System. All rights reserved.</p>
+    </footer>
+
+    {% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'User:Complaint' %}"
+    </script>
+    {% endif %}
+</body>
+</html>
+{% endblock content %}

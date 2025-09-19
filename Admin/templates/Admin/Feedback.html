@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+    <table border="1" align="center">
+       
+       <tr>
+            <td>SL NO</td>
+            <td>Content</td>
+            <td>Date</td>
+            <td>action</td>
+         </tr>
+         {% for i in data %}
+
+          <td>{{forloop.counter}}</td>
+            <td>{{i.feedback_content}}</td>
+            <td>{{i.feedback_date}}</td>
+            <td>{{i.feedback_action}}</td>
+            <td><a href="{% url 'User:delfeed' i.id %}">Delete</a></td>
+           
+        
+        </tr>
+        {% endfor %}
+    </table>
+    </form>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Admin:feed' %}"
+</script>
+{% endif %}
+</body>
+</html>   
+</body>
+</html>

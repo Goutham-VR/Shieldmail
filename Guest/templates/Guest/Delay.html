@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Please Wait</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        .circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(#38bdf8 calc(var(--p) * 1%), #1e293b 0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: background 1s linear;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        #message {
+            font-size: 1.2rem;
+            color: #4ade80;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        let seconds = 10;
+
+        function startTimer() {
+            let timer = setInterval(function() {
+                document.getElementById("countdown").innerText = seconds;
+                document.querySelector(".circle").style.setProperty("--p", (seconds/10)*100);
+                seconds--;
+
+                if (seconds < 0) {
+                    clearInterval(timer);
+                    document.getElementById("message").innerText = "Redirecting to login...";
+                    setTimeout(() => {
+                        window.location.href = "{% url 'Guest:Login' %}"; // change if your login URL is different
+                    }, 1000);
+                }
+            }, 1000);
+        }
+    </script>
+</head>
+<body onload="startTimer()">
+    <div class="circle" style="--p:100">
+        <span id="countdown">10</span>
+    </div>
+    <h1>Please wait 10 seconds...</h1>
+    <p id="message"></p>
+</body>
+</html>

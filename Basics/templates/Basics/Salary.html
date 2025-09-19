@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <h1 align="center">salary</h1>
+        <table border="1" align="center">
+        <tr>
+            <td>firstname</td>
+            <td><input type="text" name="txt_fname" id="txt_name"></td>
+        </tr>
+        <tr>
+            <td>lastname</td>
+            <td><input type="text" name="txt_lname" id="txt_name"></td>
+        </tr>
+        <tr>
+            
+            <td>Gender</td>
+ <td>
+      <input type="radio" name="gender" value="Male">Male
+      <input type="radio" name="gender" value="Female">Female
+  </td>
+</tr>
+        </tr>
+        <tr>
+            <td>department</td>
+            <td><select name="ddlDept">
+                <option>--select--</option>
+                <option value="acc">accountant</option>
+                <option value="hr">Hr</option>/option>
+              </select>	      
+           </td>
+         
+        </tr>
+        <tr>
+            <td>basic salary</td>
+            <td><input type="text" name="txt_salary" id="txt_salary"></td>
+        </tr>
+        <tr>
+    
+            <td colspan="2" align="center"><input type="submit" value="SUBMIT" name="btn_submit">
+             <input type="submit" value="CANCEL" name="btn_submit">   
+            </td>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>{{name}}</td>
+            
+        </tr>
+        <tr>
+            <td>gender</td>
+            <td></td>
+            
+        </tr>
+       
+        <tr>
+            <td>department</td>
+            <td></td>
+            
+        </tr>
+        <tr>
+            <td>basics salary</td>
+            <td></td>
+            
+        </tr>
+        <tr>
+            <td>T.A</td>
+            <td>{{TA}}</td>
+            
+        </tr>
+        <tr>
+            <td>D.A</td>
+            <td></td>
+            
+        </tr>
+        <tr>
+            <td>HRA</td>
+            <td></td>
+            
+        </tr>
+        <tr>
+            <td>LIC</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>P.F</td>
+            <td></td>
+            
+        </tr>
+        <tr>
+            <td>DEDUCTION</td>
+            <td></td>
+            
+        </tr>
+        <tr>
+            <td>NET</td>
+            <td></td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+    
+</body>
+</html>
